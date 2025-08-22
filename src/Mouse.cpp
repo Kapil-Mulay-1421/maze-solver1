@@ -343,3 +343,29 @@ std::shared_ptr<Path> Mouse::getBestPath() const {
     }
     return bestPath;
 }
+
+void Mouse::run() {
+    auto bestPath = getBestPath();
+        x_ = 0;
+        y_ = 0;
+        for (auto nextDir : bestPath->moves) {
+        if (nextDir == direction_) {
+            // Same direction, just move forward
+            moveForward();
+        } else if (nextDir == getLeft()) {
+            // Next direction is to the left
+            turnLeft();
+            moveForward();
+        } else if (nextDir == getRight()) {
+            // Next direction is to the right
+            turnRight();
+            moveForward();
+        } else {
+            // U-turn case (opposite direction)
+            turnRight();
+            turnRight();
+            moveForward();
+        }
+        std::cout << x_ << " " << y_ << std::endl;
+    }
+}
